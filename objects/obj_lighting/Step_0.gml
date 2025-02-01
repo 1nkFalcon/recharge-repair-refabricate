@@ -1,0 +1,1 @@
+darkness += sign(targetDarkness-darkness)*0.01

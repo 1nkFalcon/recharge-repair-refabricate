@@ -1,0 +1,1 @@
+global.gameRunning = !global.gameRunning

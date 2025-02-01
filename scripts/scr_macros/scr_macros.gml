@@ -1,0 +1,1 @@
+#macro RANDOMNEGATIVE (irandom(1)*2-1)
