@@ -1,6 +1,12 @@
 var _x = display_get_gui_width()-64;
 var _y = 32 + displayIndex*64;
 
+draw_set_color(c_black);
+draw_set_alpha(0.8);
+draw_rectangle(_x+32,_y-8,_x-284,_y+56,false);
+draw_set_color(c_white);
+draw_set_alpha(1)
+
 draw_set_halign(fa_right);
 draw_set_valign(fa_middle);
 

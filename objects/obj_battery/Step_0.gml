@@ -38,7 +38,7 @@ if global.gameRunning {
 
 	if place_meeting(x,y,obj_system) {
 		var _inst = instance_nearest(x,y,obj_system)
-		_inst.charge += 50;
+		_inst.charge += 40;
 		_inst.charge = min(100,_inst.charge);
 		instance_destroy();
 	}

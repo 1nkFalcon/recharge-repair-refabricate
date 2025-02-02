@@ -7,16 +7,42 @@ if global.gameRunning {
 
 	_camerax += (_targetcamerax - _camerax)/8
 	_cameray += (_targetcameray - _cameray)/8
-
-	camera_set_view_pos(view_camera[0],_camerax,_cameray);
+	
+	global.cameraShake = min(5,global.cameraShake);
+	var _shakex = random_range(-global.cameraShake,global.cameraShake)
+	var _shakey = random_range(-global.cameraShake,global.cameraShake)
+	global.cameraShake = max(0,global.cameraShake-0.05);
+	
+	camera_set_view_pos(view_camera[0],_camerax+_shakex,_cameray+_shakey);
 
 	var _xinput = keyboard_check(ord("D"))-keyboard_check(ord("A"));
 	var _yinput = keyboard_check(ord("S"))-keyboard_check(ord("W"));
 	var _shootinput = mouse_check_button(mb_left);
-
+	
 	if global.playerEnergy <= 0 {
-		_xinput *= 0.5;
-		_yinput *= 0.5;
+		_xinput *= 0.6;
+		_yinput *= 0.6;
+		if audio_is_playing(snd_walk) {
+			audio_stop_sound(snd_walk);
+		}
+		if _xinput != 0 || _yinput != 0 {
+			if !audio_is_playing(snd_walk2) {
+				audio_play_sound(snd_walk2,0,1);
+			}
+		} else {
+			audio_stop_sound(snd_walk2);
+		}
+	} else {
+		if audio_is_playing(snd_walk2) {
+			audio_stop_sound(snd_walk2);
+		}
+		if _xinput != 0 || _yinput != 0 {
+			if !audio_is_playing(snd_walk) {
+				audio_play_sound(snd_walk,0,1);
+			}
+		} else {
+			audio_stop_sound(snd_walk);
+		}
 	}
 
 	var _activeinteractable = false;
@@ -57,14 +83,14 @@ if global.gameRunning {
 			Xv += _xinput*movespeed;
 			Yv += _yinput*movespeed;
 		
-			if _xinput == 1 {
+			if _xinput > 0 {
 				sprite_index = spr_player_right;
-			} else if _xinput == -1 {
+			} else if _xinput < 0 {
 				sprite_index = spr_player_left;
 			} else {
-				if _yinput == 1 {
+				if _yinput > 0 {
 					sprite_index = spr_player_down;
-				} else if _yinput == -1 {
+				} else if _yinput < 0 {
 					sprite_index = spr_player_up;
 				} else {
 					image_index = 0;
@@ -114,6 +140,7 @@ if global.gameRunning {
 				global.inductorCount--;
 				break;
 		}
+		audio_play_sound(snd_throw,0,0);
 	}
 	
 	if instance_exists(obj_game) {

@@ -13,6 +13,9 @@ draw_set_valign(fa_bottom);
 var _cx
 var _cy = 64;
 for (var _i = 0; _i < 4; _i++) {
+	if [global.batteryUnlocked,global.resistorUnlocked,global.capacitorUnlocked,global.inductorUnlocked][_i] == false {
+		continue;
+	}
 	_cx = 64+(_i)*96;
 	draw_rectangle(_cx-32,_cy-32,_cx+32,_cy+32,true);
 	if hover == _i+1 {
@@ -34,7 +37,7 @@ for (var _i = 0; _i < 2; _i++) {
 draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
 var _count = batteryRequests+resistorRequests+capacitorRequests+inductorRequests
-var _str = string(_count) + " / 5 REQUESTED, EST. FABRICATION TIME: " + string(times[_count]/requestSpeed) + " SECONDS"
+var _str = string(_count) + " / " + string(global.fabricationCap) + " REQUESTED, EST. FABRICATION TIME: " + string(times[_count]/requestSpeed) + " SECONDS"
 draw_text(32,_surfheight-32,_str)
 
 surface_reset_target();

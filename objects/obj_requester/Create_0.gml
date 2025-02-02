@@ -31,4 +31,4 @@ function give_element(_requests,_val,_obj) {
 
 hover = 0;
 
-times = [0,3,4,5,6,7];
+times = [0,3,4,5,6,7,7.5,8,8.3,8.7,9];

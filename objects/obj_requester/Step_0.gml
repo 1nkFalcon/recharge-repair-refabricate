@@ -20,6 +20,7 @@ if global.gameRunning {
 			inductorRequests = 0;
 			totalRequests = 0;
 			fabricationStatus = 0;
+			audio_play_sound(snd_received,0,0);
 		}
 		active = false;
 	}
@@ -40,6 +41,9 @@ if global.gameRunning {
 		if _my > uiy-uiheight/2+32 && _my < uiy-uiheight/2+32+64 {
 			var _cx;
 			for (var _i = 0; _i < 4; _i++) {
+				if [global.batteryUnlocked,global.resistorUnlocked,global.capacitorUnlocked,global.inductorUnlocked][_i] == false {
+					continue;
+				}
 				_cx = _uix - uiwidth/2 + 64 + (_i)*96;
 				if (_mx > _cx - 32 && _mx < _cx + 32) {
 					hover = _i + 1;
@@ -58,27 +62,39 @@ if global.gameRunning {
 				case 0:
 					break;
 				case 1:
-					if totalRequests < 5 {
+					if totalRequests < global.fabricationCap && batteryRequests < 5 {
 						batteryRequests++
 						totalRequests++;
+						audio_play_sound(snd_click,0,0);
+					} else {
+						audio_play_sound(snd_bad,0,0);
 					}
 					break;
 				case 2:
-					if totalRequests < 5 {
+					if totalRequests < global.fabricationCap && resistorRequests < 5 {
 						resistorRequests++
 						totalRequests++;
+						audio_play_sound(snd_click,0,0);
+					} else {
+						audio_play_sound(snd_bad,0,0);
 					}
 					break;
 				case 3:
-					if totalRequests < 5 {
+					if totalRequests < global.fabricationCap && capacitorRequests < 5 {
 						capacitorRequests++
 						totalRequests++;
+						audio_play_sound(snd_click,0,0);
+					} else {
+						audio_play_sound(snd_bad,0,0);
 					}
 					break;
 				case 4:
-					if totalRequests < 5 {
+					if totalRequests < global.fabricationCap && inductorRequests < 5 {
 						inductorRequests++
 						totalRequests++;
+						audio_play_sound(snd_click,0,0);
+					} else {
+						audio_play_sound(snd_bad,0,0);
 					}
 					break;
 				case 5:
@@ -86,6 +102,7 @@ if global.gameRunning {
 					fabricationTime = fabricationMax;
 					fabricationStatus = 1;
 					active = false;
+					audio_play_sound(snd_confirm,0,0);
 					break;
 				case 6:
 					batteryRequests = 0;
@@ -93,6 +110,7 @@ if global.gameRunning {
 					capacitorRequests = 0;
 					inductorRequests = 0;
 					totalRequests = 0;
+					audio_play_sound(snd_bad,0,0);
 					break;
 			}
 		}

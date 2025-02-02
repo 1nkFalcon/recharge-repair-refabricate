@@ -15,6 +15,7 @@ if global.gameRunning {
 
 	if gravityCooldown <= 0 {
 		send_message("[WARNING] ARTIFICIAL GRAVITY DESTABILIZED")
+		audio_play_sound(snd_gravity,0,0);
 		gravityCooldown = 60*15;
 		gravityDirection = irandom_new(3,gravityDirection);
 		gravityDuration = 120;

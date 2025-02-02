@@ -3,6 +3,7 @@ event_inherited();
 
 displayIndex=1;
 
-systemName="Communications Systems"
+systemName="Controls Systems"
 
-controlSwitchCooldown = 60;
+disruptionCooldown = 60;
+calibrationCooldown = 60;

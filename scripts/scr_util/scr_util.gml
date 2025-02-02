@@ -36,8 +36,21 @@ function spawn_enemy(_target=noone) {
 	}
 	
 	with random_choice(_validspawns) {
-		with instance_create_layer(x,y,"Instances_game",obj_enemy_basic) {
+		with instance_create_layer(x,y,"Instances_game",choose_enemy_type()) {
 			target = _target;
 		};
 	}
+}
+
+function choose_enemy_type() {
+	if random(1) < global.tankChance {
+		return obj_enemy_tank;
+	}
+	if random(1) < global.sprayChance {
+		return obj_enemy_spray;
+	}
+	if random(1) < global.siphonChance {
+		return obj_enemy_siphon;
+	}
+	return obj_enemy_basic;
 }

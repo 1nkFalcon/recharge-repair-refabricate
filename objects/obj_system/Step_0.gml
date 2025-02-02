@@ -8,6 +8,7 @@ if global.gameRunning {
 		case 0:
 			if HP <= 50 {
 				send_message("[WARNING] ERROR DETECTED IN " + string_upper(systemName))
+				audio_play_sound(snd_alert1,0,0);
 				hpStatus = 1;
 			}
 			break;
@@ -17,6 +18,7 @@ if global.gameRunning {
 				hpStatus = 0;
 			} else if HP <= 0 {
 				send_message("[CRITICAL WARNING] " + string_upper(systemName) + " OFFLINE")
+				audio_play_sound(snd_alert2,0,0);
 				hpStatus = 2;
 			}
 			break;
@@ -32,6 +34,7 @@ if global.gameRunning {
 		case 0:
 			if charge <= 30 {
 				send_message("[WARNING] " + string_upper(systemName) + " RUNNING ON LOW POWER")
+				audio_play_sound(snd_alert1,0,0);
 				chargeStatus = 1;
 			}
 			break;
@@ -41,6 +44,7 @@ if global.gameRunning {
 				chargeStatus = 0;
 			} else if charge <= 0 {
 				send_message("[CRITICAL WARNING] " + string_upper(systemName) + " OUT OF POWER")
+				audio_play_sound(snd_alert2,0,0);
 				chargeStatus = 2;
 			}
 			break;
@@ -50,6 +54,10 @@ if global.gameRunning {
 				chargeStatus = 1;
 			}
 			break;
+	}
+	
+	if random(2) < (1-HP/100) {
+		part_particles_create(global.particleSystem,x,y-32,global.particleA,1)
 	}
 
 	if defense > 0 && step % 60 == 0 {
@@ -81,4 +89,5 @@ if global.gameRunning {
 	hpShake = max(0,hpShake - 2/60);
 	hpShake = min(5,hpShake);
 	step++;
+	shield--;
 }

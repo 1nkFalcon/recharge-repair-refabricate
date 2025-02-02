@@ -29,10 +29,21 @@ global.resistorCount = 0;
 global.capacitorCount = 0;
 global.inductorCount = 0;
 
+global.batteryUnlocked = true;
+global.resistorUnlocked = false;
+global.capacitorUnlocked = false;
+global.inductorUnlocked = false;
+
 global.playerEnergy = 0;
+
+global.cameraShake = 0;
 
 step = 0;
 
 global.gameRunning = true;
 
 global.messages = [];
+
+global.fabricationCap = 5;
+
+global.gameOver = false;

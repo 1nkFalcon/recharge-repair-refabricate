@@ -33,7 +33,7 @@ if global.gameRunning {
 
 	if place_meeting(x,y,obj_system) {
 		var _inst = instance_nearest(x,y,obj_system)
-		_inst.HP += 30;
+		_inst.HP += 50;
 		_inst.HP = min(100,_inst.HP);
 		instance_destroy();
 	}

@@ -10,6 +10,6 @@ step = 0;
 path = path_add();
 basepathspeed = 2;
 
-target = instance_random(obj_system);
+baseacceleration = 1;
 
-show_debug_message(target);
+target = instance_random(obj_system);

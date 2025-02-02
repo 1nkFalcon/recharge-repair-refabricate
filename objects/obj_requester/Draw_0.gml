@@ -10,4 +10,8 @@ if fabricationStatus >= 1 {
 	draw_rectangle(_cx-_barWidth/2-2,_cy-_barHeight-2,_cx+_barWidth/2+2,_cy+2,false);
 	draw_set_color(c_white);
 	draw_rectangle(_cx-_barWidth/2,_cy-_barHeight,_cx+_barWidth*(0.5-fabricationTime/fabricationMax),_cy,false);
+	
+	if fabricationTime/fabricationMax <= 0 {
+		draw_sprite(spr_go,0,x,y-128-16)
+	}
 }

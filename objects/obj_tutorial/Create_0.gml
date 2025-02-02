@@ -12,3 +12,7 @@ tutorialFabricator = inst_538B00AE;
 tutorialSystem = inst_9E70660;
 
 tutorialSystem.charge = 40;
+
+batteryTutorial = false;
+
+skipHold = 0;

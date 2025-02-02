@@ -1,9 +1,13 @@
-draw_rectangle(32-8,32-8,32+512+8,32+32+8,false)
-draw_rectangle(32+512+8,32+4,32+512+16,32+32-4,false)
+var _chargeshake = max(0,3*(30-global.playerEnergy)/30);
+var _chargexshake = irandom_range(-_chargeshake,_chargeshake)
+var _chargeyshake = irandom_range(-_chargeshake,_chargeshake)
+
+draw_rectangle(32-8+_chargexshake,32-8+_chargeyshake,32+512+8+_chargexshake,32+32+8+_chargeyshake,false)
+draw_rectangle(32+512+8+_chargexshake,32+4+_chargeyshake,32+512+16+_chargexshake,32+32-4+_chargeyshake,false)
 draw_set_color(c_black);
-draw_rectangle(32-4,32-4,32+512+4,32+32+4,false)
+draw_rectangle(32-4+_chargexshake,32-4+_chargeyshake,32+512+4+_chargexshake,32+32+4+_chargeyshake,false)
 draw_set_color(c_white);
-draw_rectangle(32,32,32+(512*global.playerEnergy/100),32+32,false)
+draw_rectangle(32+_chargexshake,32+_chargeyshake,32+(512*global.playerEnergy/100)+_chargexshake,32+32+_chargeyshake,false)
 
 var _x = 128;
 var _y = 128;
@@ -19,9 +23,12 @@ draw_rectangle(_x-32,_y-32,_x+_basewidth-32,_y+32,false);
 draw_set_color(c_white);
 
 for (var _i = 0; _i < 4; _i++) {
+	if [global.batteryUnlocked,global.resistorUnlocked,global.capacitorUnlocked,global.inductorUnlocked][_i] == false {
+		continue;
+	}
 	_x = 128 + _i * 64;
 	var _sprite = [spr_battery,spr_resistor,spr_capacitor,spr_inductor][_i];
-	var _borderwidth = 1;
+	_borderwidth = 1;
 	if global.itemSelection == _i {
 		_borderwidth = _selectionsize
 	}

@@ -2,21 +2,38 @@
 event_inherited();
 
 if global.gameRunning {
+	var _fixChance = 1;
 	switch totalStatus {
 		case 0:
 			obj_player.controlRotation = 0;
+			disruptionCooldown = 60*5;
 			break;
 		case 1:
-			controlSwitchCooldown -= 0.5;
+			_fixChance = 0.7;
+			calibrationCooldown --;
+			disruptionCooldown --;
 			break;
 		case 2:
-			controlSwitchCooldown -= 1;
+			_fixChance = 0.4;
+			calibrationCooldown -= 0.5;
+			disruptionCooldown --;
 			break;
 	}
 
-	if controlSwitchCooldown <= 0 {
-		obj_player.controlRotation = irandom_new(3,obj_player.controlRotation);
+	if disruptionCooldown <= 0 && obj_player.controlRotation == 0 {
+		obj_player.controlRotation = 2;
 		send_message("[WARNING] MOVEMENT CALIBRATION LOST")
-		controlSwitchCooldown = 60*10;
+		alarm[0] = 60;
+		calibrationCooldown = 60*5;
+	}
+	if calibrationCooldown <= 0 && obj_player.controlRotation != 0 {
+		if random(1) < _fixChance {
+			obj_player.controlRotation = 0;
+			disruptionCooldown = 20*60;
+			send_message("MOVEMENT RECALIBRATED")
+		} else {
+			calibrationCooldown = 60*5;
+			send_message("[ERROR] RECALIBRATION FAILED, ATTEMPTING RECALIBRATION")
+		}
 	}
 }

@@ -1,4 +1,4 @@
-var _text;
+var _text = "";
 
 switch tutorialPhase {
 	case 0:
@@ -18,7 +18,13 @@ switch tutorialPhase {
 		_text = "Systems must remain CHARGED in order to function. Notice how your lighting system is low on charge? To fix that, walk up to it, and press LMB to throw a battery at it."
 		break;
 	case 4:
-		_text = "Great job. Your batteries also happen to be your primary way of dealing with enemies. Press LMB to throw batteries at the enemies. Careful not to let them get used by the system. If you need more batteries, request more.";
+		_text = "Great job. Your batteries also happen to be your primary way of dealing with enemies. Press LMB to throw batteries at the enemies. Careful not to let them get used by the system. If you need more batteries, request more. Enemy projectiles DO hurt you, and this drains your CHARGE. Be careful :)";
+		break;
+	case 5:
+		_text = "When enemies are on a system, they deal damage to it (go figure). When a system is damaged, it does not function as well, causing problems. To fix it, you need some resistors. Request some resistors from the fabricator.";
+		break;
+	case 6:
+		_text = "You can switch the currently selected component by pressing 1 and 2 (and 3 and 4 later on). Now, go fix the system. Once you do this, the game starts for REAL. If 3 of your 5 systems go down for 10 seconds in a row, you lose. Survive for 10 minutes. Good luck~ \n(Oh and if you hold P for 2 seconds, you can skip this tutorial in future runs)";
 		break;
 }
 

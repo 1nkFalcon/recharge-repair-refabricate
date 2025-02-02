@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_battery_projectile",
-    "path":"sprites/spr_battery_projectile/spr_battery_projectile.yy",
+    "name":"spr_inductor_projectile",
+    "path":"sprites/spr_inductor_projectile/spr_inductor_projectile.yy",
   },
   "spriteMaskId":{
     "name":"spr_projectile_hitbox",
