@@ -1,6 +1,8 @@
 if global.gameRunning {
 	if place_meeting(x,y,obj_player) {
-		global.playerEnergy -= damage * 50;
+		if global.playerEnergy >= damage*50 {
+			global.playerEnergy -= damage * 50;
+		}
 		global.cameraShake = 5;
 		audio_play_sound(snd_damage,0,0);
 		instance_destroy();

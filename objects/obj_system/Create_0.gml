@@ -16,6 +16,10 @@ function set_shake_hp(_hploss) {
 	hpShake += _hploss*2;
 }
 
+function set_color_bar(_val) {
+	draw_set_color(make_color_hsv(85*_val,255,255));
+}
+
 decayRate = 1;
 decayTimer = 0;
 naturalDecay = 1/(60*3);

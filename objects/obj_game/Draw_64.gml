@@ -65,7 +65,20 @@ switch downSystems {
 }
 draw_text(_guiWidth-64,512,_str);
 
-if dangerTime > 0 {
+if step >= goalTime {
+	draw_set_color(c_black);
+	draw_rectangle(_guiWidth/2-320,128-32,_guiWidth/2+320,128+32,0);
+	draw_set_color(c_white);
+	draw_rectangle(_guiWidth/2-320,128-32,_guiWidth/2+320,128+32,1);
+	draw_set_halign(fa_center);
+	draw_set_valign(fa_bottom);
+	_str = string(10-winTime/60) + " SECONDS UNTIL EXTRACTION"
+	draw_text_transformed(_guiWidth/2,128,_str,2,2,0)
+	_str = "ALL 5 SYSTEMS NEED TO BE FUNCTIONAL TO EXTRACT :)"
+	draw_text_transformed(_guiWidth/2,160,_str,1,1,0)
+}
+
+if downSystems >= 3 {
 	draw_set_color(c_black);
 	draw_rectangle(_guiWidth/2-320,128-32,_guiWidth/2+320,128+32,0);
 	draw_set_color(c_white);

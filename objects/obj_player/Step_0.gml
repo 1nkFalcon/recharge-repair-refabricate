@@ -150,6 +150,13 @@ if global.gameRunning {
 
 	dashCooldown--;
 	firingCooldown--;
+	
+	if x < 0 || x > room_width || y > room_height || y < 0 {
+		var _nearest = instance_nearest(x,y,obj_enemy_spawn) {
+			x = _nearest.x;
+			y = _nearest.y;
+		}
+	}
 } else {
 	image_index = 0;
 }

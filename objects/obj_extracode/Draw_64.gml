@@ -6,8 +6,10 @@ draw_rectangle(32-8+_chargexshake,32-8+_chargeyshake,32+512+8+_chargexshake,32+3
 draw_rectangle(32+512+8+_chargexshake,32+4+_chargeyshake,32+512+16+_chargexshake,32+32-4+_chargeyshake,false)
 draw_set_color(c_black);
 draw_rectangle(32-4+_chargexshake,32-4+_chargeyshake,32+512+4+_chargexshake,32+32+4+_chargeyshake,false)
-draw_set_color(c_white);
+draw_set_color(make_color_hsv(85*global.playerEnergy/100,255,255));
 draw_rectangle(32+_chargexshake,32+_chargeyshake,32+(512*global.playerEnergy/100)+_chargexshake,32+32+_chargeyshake,false)
+
+draw_set_color(c_white);
 
 var _x = 128;
 var _y = 128;

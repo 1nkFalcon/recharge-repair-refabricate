@@ -98,11 +98,15 @@ if global.gameRunning {
 					}
 					break;
 				case 5:
-					fabricationMax = times[totalRequests]*60;
-					fabricationTime = fabricationMax;
-					fabricationStatus = 1;
-					active = false;
-					audio_play_sound(snd_confirm,0,0);
+					if totalRequests > 0 {
+						fabricationMax = times[totalRequests]*60;
+						fabricationTime = fabricationMax;
+						fabricationStatus = 1;
+						active = false;
+						audio_play_sound(snd_confirm,0,0);
+					} else {
+						audio_play_sound(snd_bad,0,0);
+					}
 					break;
 				case 6:
 					batteryRequests = 0;

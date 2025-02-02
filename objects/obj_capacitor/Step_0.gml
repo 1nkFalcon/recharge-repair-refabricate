@@ -28,7 +28,7 @@ if global.gameRunning {
 
 	if place_meeting(x,y,obj_system) {
 		var _inst = instance_nearest(x,y,obj_system)
-		_inst.defense += 20;
+		_inst.defense += 10;
 		instance_destroy();
 	}
 }

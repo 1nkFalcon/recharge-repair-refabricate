@@ -15,3 +15,11 @@ if fabricationStatus >= 1 {
 		draw_sprite(spr_go,0,x,y-128-16)
 	}
 }
+
+draw_set_color(c_black);
+var _w = string_width("Fabricator");
+draw_rectangle(x-_w/2-2,y-96+20,x+_w/2+2,y-96,false);
+draw_set_color(c_white);
+
+draw_set_halign(fa_center);
+draw_text(x,y-96,"Fabricator");

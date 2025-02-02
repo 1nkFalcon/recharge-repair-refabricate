@@ -31,7 +31,7 @@ draw_rectangle(_x+4+_chargexshake,_y+16-4+_chargeyshake,_x-256-4+_chargexshake,_
 draw_rectangle(_x-256+_chargexshake,_y+16+1+_chargeyshake,_x-256-8+_chargexshake,_y+24-1+_chargeyshake,false);
 draw_set_color(c_black);
 draw_rectangle(_x+2+_chargexshake,_y+16-2+_chargeyshake,_x-256-2+_chargexshake,_y+24+2+_chargeyshake,false);
-draw_set_color(c_white);
+set_color_bar(charge/100);
 
 var _displayCharge = charge;
 if !accurate {
@@ -54,12 +54,16 @@ for (var _i = 1; _i > 0; _i-=0.05) {
 		_drawstr = "." + _drawstr;
 	}
 }
-_drawstr = string(_displayHp) + "% [" + _drawstr;
+_drawstr = " [" + _drawstr;
 
 var _hpxshake = irandom_range(-hpShake,hpShake);
 var _hpyshake = irandom_range(-hpShake,hpShake);
 
+draw_set_color(c_white);
 draw_text(_x+_hpxshake,_y+40+_hpyshake,_drawstr);
+set_color_bar(HP/100);
+draw_text(_x+_hpxshake-string_width(_drawstr),_y+40+_hpyshake,string(_displayHp) + "% HP");
+draw_set_color(c_white);
 
 // compass
 

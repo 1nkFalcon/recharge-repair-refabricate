@@ -22,5 +22,6 @@ part_system_drawit(bgParticles);
 surface_reset_target();
 
 draw_surface(_surfmain,_camerax,_cameray);
+
 surface_free(_surfmain);
 //surface_free(_surffilter);

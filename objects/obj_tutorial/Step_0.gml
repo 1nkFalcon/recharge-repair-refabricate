@@ -51,12 +51,15 @@ if global.gameRunning {
 			break;
 		case 6:
 			if tutorialSystem.HP > 50 {
-				instance_destroy();
+				tutorialPhase++;
 			}
+			break;
+		case 7:
+			break;
 	}
 }
 
-if keyboard_check(ord("P")) {
+if keyboard_check(vk_f2) {
 	skipHold++
 	
 	if skipHold >= 120 {

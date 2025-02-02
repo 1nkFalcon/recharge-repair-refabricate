@@ -26,8 +26,8 @@ if global.gameRunning {
 	
 		if point_distance(x,y,obj_player.x,obj_player.y) < 128 {
 			var _dir = point_direction(x,y,obj_player.x,obj_player.y);
-			Xv += lengthdir_x(0.1,_dir);
-			Yv += lengthdir_y(0.1,_dir);
+			Xv += lengthdir_x(0.3,_dir);
+			Yv += lengthdir_y(0.3,_dir);
 		}
 	
 		if place_meeting(x,y,obj_player) {

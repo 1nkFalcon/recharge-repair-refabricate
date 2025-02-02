@@ -22,8 +22,8 @@ if global.gameRunning {
 	}
 
 	if gravityDuration >= 0 {
-		var _xg = 4*(gravityDirection % 2) * sign(gravityDirection-1.5);
-		var _yg = 4*((gravityDirection+1) % 2) * sign(gravityDirection-1.5);
+		var _xg = 2*(gravityDirection % 2) * sign(gravityDirection-1.5);
+		var _yg = 2*((gravityDirection+1) % 2) * sign(gravityDirection-1.5);
 	
 		with obj_player {
 			Xv += _xg;

@@ -47,3 +47,6 @@ global.messages = [];
 global.fabricationCap = 5;
 
 global.gameOver = false;
+global.gameWin = false;
+
+audio_play_sound(mus_main,0,1)

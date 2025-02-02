@@ -1,3 +1,1 @@
-with obj_system {
-	HP = 0;
-}
+//obj_game.step = obj_game.goalTime;
